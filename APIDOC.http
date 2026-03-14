@@ -1,0 +1,59 @@
+#api call for register
+###
+POST http://127.0.0.1:8000/register/
+Content-Type: application/json
+
+{
+    "username":"odoo",
+    "password":"Password@123"
+}
+
+
+#api call for create task
+###
+POST http://127.0.0.1:8000/task/
+Content-Type: application/json
+Authorization: Basic odoo:Password@123
+
+{
+    "title":"python variables",
+    "description":"complete the pending works",
+    "status":"in_progress",
+    "priority":"medium"
+
+}
+
+#api call for listing all task
+###
+GET http://127.0.0.1:8000/task/
+Accept: application/json
+Authorization: Basic odoo:Password@123
+
+#api call for fetching one task
+###
+GET http://127.0.0.1:8000/task/1/
+Accept: application/json
+Authorization: Basic odoo:Password@123
+
+#api call for update task
+###
+PUT http://127.0.0.1:8000/task/2/
+Content-Type: application/json
+Authorization: Basic odoo:Password@123
+
+{
+    "title":"python",
+    "description":"complete the pending works",
+    "status":"in_progress",
+    "priority":"low"
+
+}
+
+###
+DELETE http://127.0.0.1:8000/task/2/
+Content-Type: application/json
+Authorization: Basic odoo:Password@123
+
+
+
+
